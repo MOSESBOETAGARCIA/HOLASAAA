@@ -1,4 +1,3 @@
-# Django
+# Sistema de Gestión de Proyectos (HOLASAAA)
 
-A Django starter template as per the docs: https://docs.djangoproject.com/en/5.0/intro/tutorial01/
-
+Este es un sistema de gestión de proyectos desarrollado con Python y el framework Django.
