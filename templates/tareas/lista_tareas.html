@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Lista General de Tareas</h3>
+    <a href="{% url 'crear_tarea_general' %}" class="btn btn-success">+ Nueva Tarea</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+            <thead class="table-dark">
+                <tr><th>ID</th><th>Tarea</th><th>Proyecto</th><th>Estado</th><th class="text-end">Acciones</th></tr>
+            </thead>
+            <tbody>
+                {% for t in tareas %}
+                <tr>
+                    <td>{{ t.id_tarea }}</td>
+                    <td class="fw-bold">{{ t.nombre_tarea }}</td>
+                    <td>{{ t.id_proyecto.nombre_proyecto }}</td>
+                    <td><span class="badge bg-secondary">{{ t.estado_tarea }}</span></td>
+                    <td class="text-end">
+                        <a href="{% url 'detalle_tarea' t.id_tarea %}" class="btn btn-sm btn-info text-white">Ver</a>
+                        <a href="{% url 'editar_tarea' t.id_tarea %}" class="btn btn-sm btn-warning text-white">Editar</a>
+                        <a href="{% url 'eliminar_tarea' t.id_tarea %}" class="btn btn-sm btn-danger">Borrar</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center py-3">No hay tareas.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

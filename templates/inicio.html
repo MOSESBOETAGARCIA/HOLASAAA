@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="p-5 mb-4 bg-light rounded-3">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Bienvenido al Panel de Control</h1>
+        <p class="col-md-8 fs-4">Sistema para el seguimiento de proyectos, tareas y asignaciones.</p>
+        <a class="btn btn-primary btn-lg" href="{% url 'lista_proyectos' %}" role="button">Ver Proyectos</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-header">Tareas Pendientes Globales</div>
+            <div class="card-body">
+                <h2 class="card-title">{{ total_tareas_pendientes }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

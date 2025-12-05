@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4>Registrar Nuevo Proyecto</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label">Nombre del Proyecto</label>
+                            {{ form.nombre_proyecto }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Gerente Responsable</label>
+                            {{ form.id_gerente }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Presupuesto</label>
+                            {{ form.presupuesto }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Fecha Inicio</label>
+                            {{ form.fecha_inicio }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Fecha Fin Estimada</label>
+                            {{ form.fecha_fin_estimada }}
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Estado</label>
+                            {{ form.estado_proyecto }}
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label">Descripción</label>
+                            {{ form.descripcion }}
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-success">Guardar Proyecto</button>
+                        <a href="{% url 'lista_proyectos' %}" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

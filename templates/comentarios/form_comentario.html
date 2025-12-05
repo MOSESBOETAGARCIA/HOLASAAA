@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>{{ titulo }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if tarea %}
+                        <div class="alert alert-info py-2">
+                            Comentando en: <strong>{{ tarea.nombre_tarea }}</strong>
+                        </div>
+                        <div class="d-none">{{ form.id_tarea }}</div>
+                    {% else %}
+                        <div class="mb-3">
+                            <label class="form-label">Seleccionar Tarea</label>
+                            {{ form.id_tarea }}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Autor (Empleado)</label>
+                        {{ form.id_empleado }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha y Hora</label>
+                        {{ form.fecha_comentario }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Comentario</label>
+                        {{ form.texto_comentario }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Documento Adjunto (Opcional)</label>
+                        {{ form.id_documento_adjunto }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Publicar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

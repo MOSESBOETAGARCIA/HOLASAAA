@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">{{ titulo }}</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if tarea %}
+                        <div class="alert alert-info py-2">
+                            Tarea: <strong>{{ tarea.nombre_tarea }}</strong>
+                        </div>
+                        <div class="d-none">{{ form.id_tarea }}</div>
+                    {% else %}
+                        <div class="mb-3">
+                            <label class="form-label">Seleccionar Tarea</label>
+                            {{ form.id_tarea }}
+                        </div>
+                    {% endif %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Empleado</label>
+                        {{ form.id_empleado }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha Asignación</label>
+                        {{ form.fecha_asignacion }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Fecha Entrega</label>
+                        {{ form.fecha_entrega }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Progreso (%)</label>
+                        {{ form.progreso }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Comentarios</label>
+                        {{ form.comentarios }}
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Guardar Asignación</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

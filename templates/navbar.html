@@ -1,0 +1,76 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="{% url 'inicio' %}" style="color: #0d6efd;">
+        <i class="bi bi-kanban"></i> Gestión G5
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'inicio' %}">Inicio</a>
+          </li>
+  
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Proyectos</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'crear_proyecto' %}">Agregar Proyecto</a></li>
+              <li><a class="dropdown-item" href="{% url 'lista_proyectos' %}">Ver Proyectos</a></li>
+            </ul>
+          </li>
+          
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Empleados</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'crear_empleado' %}">Agregar Empleado</a></li>
+              <li><a class="dropdown-item" href="{% url 'lista_empleados' %}">Ver Empleados</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Tareas</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'crear_tarea_general' %}">Agregar Tarea</a></li> 
+              <li><a class="dropdown-item" href="{% url 'lista_tareas' %}">Ver Tareas</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Hitos</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'crear_hito_general' %}">Agregar Hito</a></li>
+              <li><a class="dropdown-item" href="{% url 'lista_hitos' %}">Ver Hitos</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Documentos</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'crear_documento_general' %}">Agregar Documento</a></li>
+              <li><a class="dropdown-item" href="{% url 'lista_documentos' %}">Ver Documentos</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Asignaciones</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'crear_asignacion_general' %}">Nueva Asignación</a></li>
+              <li><a class="dropdown-item" href="{% url 'lista_asignaciones' %}">Ver Asignaciones</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comentarios</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="{% url 'crear_comentario_general' %}">Nuevo Comentario</a></li>
+              <li><a class="dropdown-item" href="{% url 'lista_comentarios' %}">Ver Comentarios</a></li>
+            </ul>
+          </li>
+
+        </ul>
+        <span class="navbar-text text-muted small">Sistema v1.0</span>
+      </div>
+    </div>
+</nav>

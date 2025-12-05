@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Bitácora de Comentarios</h3>
+    <a href="{% url 'crear_comentario_general' %}" class="btn btn-success">
+        <i class="bi bi-plus-lg"></i> + Nuevo Comentario
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tarea Asociada</th>
+                        <th>Autor</th>
+                        <th>Fecha</th>
+                        <th style="width: 30%;">Comentario</th>
+                        <th>Adjunto</th>
+                        <th class="text-end pe-3">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in comentarios %}
+                    <tr>
+                        <td>{{ c.id_comentario }}</td>
+                        <td class="fw-bold">{{ c.id_tarea.nombre_tarea }}</td>
+                        <td>{{ c.id_empleado.nombre }} {{ c.id_empleado.apellido }}</td>
+                        <td>{{ c.fecha_comentario|date:"d/m/Y H:i" }}</td>
+                        <td>{{ c.texto_comentario|truncatechars:80 }}</td>
+                        <td>
+                            {% if c.id_documento_adjunto %}
+                                <a href="{{ c.id_documento_adjunto.url_documento }}" target="_blank" class="text-decoration-none">
+                                    📎 {{ c.id_documento_adjunto.nombre_documento }}
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">--</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-3">
+                            <a href="{% url 'editar_comentario' c.id_comentario %}" class="btn btn-sm btn-warning text-white me-1">Editar</a>
+                            <a href="{% url 'eliminar_comentario' c.id_comentario %}" class="btn btn-sm btn-danger">Borrar</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center py-4 text-muted">
+                            No hay comentarios registrados.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
